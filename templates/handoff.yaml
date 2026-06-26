@@ -1,0 +1,7 @@
+handoff_brief:
+  current_goal: ""
+  current_phase: INIT
+  next_single_action: ""
+  artifact_refs: []
+  do_not_reopen: []
+  do_not_touch: []

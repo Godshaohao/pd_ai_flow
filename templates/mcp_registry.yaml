@@ -1,0 +1,3 @@
+mcp_registry:
+  unknown_mcp_default: disabled
+  servers: []

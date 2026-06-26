@@ -1,0 +1,12 @@
+task_card:
+  task_id: TASK-001
+  title: ""
+  goal: ""
+  scope:
+    in: []
+    out: []
+  risk_level: R0
+  acceptance:
+    - ""
+  evidence_required: []
+  next_single_action: ""

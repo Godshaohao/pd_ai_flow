@@ -1,0 +1,8 @@
+context_digest:
+  current_goal: ""
+  current_phase: INIT
+  risk_level: R0
+  active_decisions: []
+  blocking_unknowns: []
+  evidence_refs: []
+  next_single_action: ""

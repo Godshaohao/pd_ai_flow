@@ -1,0 +1,12 @@
+# Regex patterns for sensitive PD/CAD disclosure markers.
+# One regex per line. Blank lines and lines starting with # are ignored.
+\.gds(\b|$)
+\.def(\b|$)
+\.spef(\b|$)
+\.sdf(\b|$)
+\btiming\s+path\b
+\blicense\s+server\b
+\bprod[_-]?db\b
+\binternal[_-]?path\b
+\bsecret\b
+\bpassword\b

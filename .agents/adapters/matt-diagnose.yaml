@@ -1,0 +1,18 @@
+skill_adapter:
+  internal_skill_name: diagnose-failure
+  external_skill_ref: "mattpocock/skills:diagnose"
+  source: matt-pocock
+  replacement_level: adopt_with_adapter
+  trust_tier: vendored-reviewed
+  allowed_use:
+    - test failure
+    - build failure
+    - command failure
+  forbidden_use:
+    - direct patch without approval
+    - protected boundary action
+    - declaring root cause without evidence
+  required_gates:
+    - evidence_gate
+  validators:
+    - validate_skill_adapter

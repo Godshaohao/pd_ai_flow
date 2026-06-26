@@ -1,0 +1,16 @@
+skill_adapter:
+  internal_skill_name: review-change
+  external_skill_ref: "openai/skills:gh-address-comments"
+  source: openai-curated
+  replacement_level: partial_adapter
+  trust_tier: vendored-reviewed
+  allowed_use:
+    - PR review comments
+    - requested changes triage
+  forbidden_use:
+    - resolving comments without review
+    - pushing changes without controller approval
+  required_gates:
+    - review_gate
+  validators:
+    - validate_skill_adapter

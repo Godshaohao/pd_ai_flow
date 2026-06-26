@@ -1,0 +1,6 @@
+failure_brief:
+  status: active | no_active_failure
+  first_bad_evidence: ""
+  hypotheses: []
+  next_probe: ""
+  evidence_refs: []

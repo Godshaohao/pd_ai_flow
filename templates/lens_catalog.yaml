@@ -1,0 +1,18 @@
+lens_catalog:
+  default:
+    - goal
+    - evidence
+    - risk
+    - implementation
+    - validation
+    - rollback
+    - maintainability
+    - context
+  when_using_open_source_skill:
+    - supply_chain
+    - permission
+  when_using_mcp:
+    - auth
+    - side_effect
+    - data_exposure
+    - permission

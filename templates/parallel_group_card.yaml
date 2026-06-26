@@ -1,0 +1,8 @@
+parallel_group_card:
+  group_id: PG-001
+  workers: []
+  write_policy:
+    default: read_only
+    single_writer_required: true
+    writer_task_id: ""
+  synthesis_required: true

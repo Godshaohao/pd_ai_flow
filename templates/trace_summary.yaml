@@ -1,0 +1,7 @@
+trace_summary:
+  trace_id: T-001
+  status: active
+  actor: controller | skill | worker | validator | orchestrator
+  summary: ""
+  evidence_refs: []
+  side_effects: []

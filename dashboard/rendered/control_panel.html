@@ -1,0 +1,1021 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engineering Agent Control Kernel v2.1 控制面</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07111f;
+      --panel: #0f1c2f;
+      --panel2: #14243b;
+      --card: #10243a;
+      --text: #e7eef8;
+      --muted: #94a9c2;
+      --line: #283c58;
+      --accent: #48d1c8;
+      --gold: #f4c95d;
+      --red: #ff7b7b;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #07111f 0%, #0b1728 54%, #101826 100%);
+      color: var(--text);
+      letter-spacing: 0;
+    }
+    header {
+      padding: 28px 32px 18px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(7, 17, 31, .88);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(10px);
+    }
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    .sub { color: var(--muted); line-height: 1.6; max-width: 1100px; }
+    .truth { color: var(--gold); font-weight: 700; }
+    .toolbar { display: flex; gap: 12px; align-items: center; margin-top: 16px; flex-wrap: wrap; }
+    input {
+      width: min(520px, 100%);
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #091827;
+      color: var(--text);
+    }
+    .status-pill { border: 1px solid var(--line); padding: 8px 10px; border-radius: 8px; color: var(--muted); }
+    .cards { display: grid; grid-template-columns: repeat(5, minmax(150px, 1fr)); gap: 12px; padding: 20px 32px; }
+    .card { min-height: 90px; padding: 14px; border: 1px solid var(--line); background: var(--card); border-radius: 8px; }
+    .card span { display: block; color: var(--muted); font-size: 13px; margin-bottom: 10px; }
+    .card strong { display: block; font-size: 15px; line-height: 1.35; word-break: break-word; }
+    main { display: grid; grid-template-columns: 280px 1fr; gap: 18px; padding: 0 32px 32px; }
+    aside { position: sticky; top: 132px; align-self: start; border: 1px solid var(--line); border-radius: 8px; background: rgba(15, 28, 47, .92); padding: 14px; max-height: calc(100vh - 150px); overflow: auto; }
+    aside h2 { margin: 0 0 12px; font-size: 15px; }
+    aside a { display: block; color: var(--accent); text-decoration: none; padding: 6px 0; border-bottom: 1px solid rgba(40, 60, 88, .5); }
+    aside code { display: block; margin: 7px 0; color: var(--muted); white-space: normal; word-break: break-word; font-size: 12px; }
+    .panel { border: 1px solid var(--line); background: rgba(15, 28, 47, .92); border-radius: 8px; margin-bottom: 14px; overflow: hidden; }
+    .panel[hidden] { display: none; }
+    .panel-head { display: flex; justify-content: space-between; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--line); background: var(--panel2); }
+    .panel h2 { margin: 0; font-size: 18px; }
+    .panel p { margin: 5px 0 0; color: var(--muted); line-height: 1.5; }
+    .badge { align-self: start; border: 1px solid var(--line); color: var(--gold); border-radius: 8px; padding: 6px 8px; font-size: 12px; white-space: nowrap; }
+    .source-ref { color: var(--muted); padding: 10px 16px; border-bottom: 1px solid rgba(40, 60, 88, .55); font-size: 13px; }
+    pre { margin: 0; padding: 16px; white-space: pre-wrap; word-break: break-word; color: #dbe8f6; line-height: 1.55; font-family: "JetBrains Mono", Consolas, monospace; font-size: 13px; }
+    footer { color: var(--muted); border-top: 1px solid var(--line); padding: 18px 32px 28px; }
+    @media (max-width: 1100px) {
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      main { grid-template-columns: 1fr; }
+      aside { position: static; max-height: none; }
+      header { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Engineering Agent Control Kernel v2.1 控制面</h1>
+    <div class="sub">单页多板块 Dashboard。<span class="truth">HTML 不是事实源</span>，所有结论以 `.agent_control/` Markdown / YAML artifact 为准。Generated: <code>2026-05-29 11:38:03</code></div>
+    <div class="toolbar">
+      <input id="search" placeholder="搜索面板内容，例如 MCP / evidence / next_single_action / adapter">
+      <span class="status-pill">Freshness: fresh</span>
+      <span class="status-pill">Sources: 20</span>
+    </div>
+  </header>
+  <section class="cards"><div class="card"><span>当前目标</span><strong>Run Engineering Agent Control Kernel v2.1 as the default agent workflow.</strong></div>
+<div class="card"><span>当前阶段</span><strong>INIT</strong></div>
+<div class="card"><span>风险等级</span><strong>R1</strong></div>
+<div class="card"><span>下一步</span><strong>Review v2.1 bootstrap artifacts, then run validators before any governed action.</strong></div>
+<div class="card"><span>Review</span><strong>PASS</strong></div>
+<div class="card"><span>验证状态</span><strong>pass</strong></div>
+<div class="card"><span>人审数量</span><strong>0</strong></div>
+<div class="card"><span>Adapter 数</span><strong>10</strong></div>
+<div class="card"><span>MCP 写能力</span><strong>1</strong></div>
+<div class="card"><span>Critical Minority</span><strong>Direct switching can break projects still expecting the legacy runtime root.</strong></div></section>
+  <main>
+    <aside>
+      <h2>导航</h2>
+      <a href="#current-state">Current State</a>
+<a href="#next-action">Next Single Action</a>
+<a href="#active-decisions">Active Decisions</a>
+<a href="#decision-chain">Decision Chain</a>
+<a href="#exploration-map">Exploration Map</a>
+<a href="#angle-review">Angle Review Summary</a>
+<a href="#critical-minority">Critical Minority</a>
+<a href="#weakest-evidence">Weakest Evidence</a>
+<a href="#human-review">Human Review Queue</a>
+<a href="#validator-status">Validator Status</a>
+<a href="#skill-runs">Skill Runs</a>
+<a href="#skill-adapters">Open-source Skill Trust Tier</a>
+<a href="#worker-board">Worker Board</a>
+<a href="#mcp-status">MCP Tool Status</a>
+<a href="#orchestrator-run">Orchestrator Run</a>
+<a href="#review-decision">Review Decision</a>
+<a href="#progress">Progress</a>
+<a href="#handoff">Handoff</a>
+      <h2 style="margin-top:16px">Source Refs</h2>
+      <code>.agent_control/CONTEXT_INDEX.md</code>
+<code>.agent_control/STATE.md</code>
+<code>.agent_control/PROGRESS.md</code>
+<code>.agent_control/TASKS.md</code>
+<code>.agent_control/DECISION_LOG.md</code>
+<code>.agent_control/EXPLORATION_MAP.md</code>
+<code>.agent_control/EVIDENCE.md</code>
+<code>.agent_control/ANGLE_REVIEW.md</code>
+<code>.agent_control/HUMAN_REVIEW_QUEUE.md</code>
+<code>.agent_control/REVIEW_DECISION.md</code>
+<code>.agent_control/VALIDATION_SUMMARY.md</code>
+<code>.agent_control/SKILL_RUN_LOG.md</code>
+<code>.agent_control/SKILL_ADAPTERS.md</code>
+<code>.agent_control/PARALLEL_GROUP_CARD.md</code>
+<code>.agent_control/WORKER_RESULT_BRIEF.md</code>
+<code>.agent_control/MCP_REGISTRY.md</code>
+<code>.agent_control/MCP_AUDIT_LOG.md</code>
+<code>.agent_control/ORCHESTRATOR_RUN_RECORD.md</code>
+<code>.agent_control/HANDOFF.md</code>
+<code>.agent_control/CHECKPOINT.md</code>
+    </aside>
+    <div id="panels">
+<section class="panel" id="current-state" data-title="Current State">
+  <div class="panel-head">
+    <div>
+      <h2>Current State</h2>
+      <p>当前状态、阶段、风险和 truth root。</p>
+    </div>
+    <span class="badge">R1</span>
+  </div>
+  <div class="source-ref">Source: <code>.agent_control/STATE.md</code></div>
+  <pre># STATE
+
+```yaml
+state:
+  current_goal: &quot;Engineering Agent Control Kernel v2.1 is the active workflow.&quot;
+  current_phase: INIT
+  current_profile: skill-local
+  risk_level: R1
+  protected_boundary_touched: false
+  truth_source_root: .agent_control
+  dashboard_is_truth_source: false
+  next_single_action: &quot;Run validators before accepting any PASS or protected action.&quot;
+  artifact_refs:
+    - .agent_control/CONTEXT_INDEX.md
+    - .agent_control/DECISION_LOG.md
+    - .agent_control/REVIEW_DECISION.md
+```</pre>
+</section>
+
+
+<section class="panel" id="next-action" data-title="Next Single Action">
+  <div class="panel-head">
+    <div>
+      <h2>Next Single Action</h2>
+      <p>Controller 确认后的正式下一步，不等同于 skill 建议。</p>
+    </div>
+    <span class="badge">Controller</span>
+  </div>
+  <div class="source-ref">Source: <code>.agent_control/CONTEXT_INDEX.md</code></div>
+  <pre># CONTEXT_INDEX
+
+```yaml
+context_index:
+  current_profile: skill-local
+  current_goal: &quot;Run Engineering Agent Control Kernel v2.1 as the default agent workflow.&quot;
+  current_phase: INIT
+  risk_level: R1
+  active_skill: load-state
+  active_gate: evidence_gate
+  next_single_action: &quot;Review v2.1 bootstrap artifacts, then run validators before any governed action.&quot;
+  must_read:
+    - .agent_control/CONTEXT_INDEX.md
+    - .agent_control/STATE.md
+    - .agent_control/REVIEW_DECISION.md
+  may_read_if_needed:
+    - .agent_control/DECISION_LOG.md
+    - .agent_control/EXPLORATION_MAP.md
+    - .agents/skills/load-state/SKILL.md
+  do_not_read_by_default:
+    - raw logs
+    - archive
+    - rendered_html
+    - dashboard/rendered
+    - full worker outputs
+  active_decisions:
+    - DEC-001
+  blocking_unknowns:
+    - id: U-001
+      question: &quot;Which real project will first adopt v2.1?&quot;
+      ref: .agent_control/EXPLORATION_MAP.md#U-001
+  evidence_refs:
+    - E-001
+```</pre>
+</section>
+
+
+<section class="panel" id="active-decisions" data-title="Active Decisions">
+  <div class="panel-head">
+    <div>
+      <h2>Active Decisions</h2>
+      <p>当前 active decision 摘要。</p>
+    </div>
+    <span class="badge">decision</span>
+  </div>
+  <div class="source-ref">Source: <code>.agent_control/CONTEXT_INDEX.md</code></div>
+  <pre># CONTEXT_INDEX
+
+```yaml
+context_index:
+  current_profile: skill-local
+  current_goal: &quot;Run Engineering Agent Control Kernel v2.1 as the default agent workflow.&quot;
+  current_phase: INIT
+  risk_level: R1
+  active_skill: load-state
+  active_gate: evidence_gate
+  next_single_action: &quot;Review v2.1 bootstrap artifacts, then run validators before any governed action.&quot;
+  must_read:
+    - .agent_control/CONTEXT_INDEX.md
+    - .agent_control/STATE.md
+    - .agent_control/REVIEW_DECISION.md
+  may_read_if_needed:
+    - .agent_control/DECISION_LOG.md
+    - .agent_control/EXPLORATION_MAP.md
+    - .agents/skills/load-state/SKILL.md
+  do_not_read_by_default:
+    - raw logs
+    - archive
+    - rendered_html
+    - dashboard/rendered
+    - full worker outputs
+  active_decisions:
+    - DEC-001
+  blocking_unknowns:
+    - id: U-001
+      question: &quot;Which real project will first adopt v2.1?&quot;
+      ref: .agent_control/EXPLORATION_MAP.md#U-001
+  evidence_refs:
+    - E-001
+```</pre>
+</section>
+
+
+<section class="panel" id="decision-chain" data-title="Decision Chain">
+  <div class="panel-head">
+    <div>
+      <h2>Decision Chain</h2>
+      <p>正式决策链，append-only。</p>
+    </div>
+    <span class="badge">append-only</span>
+  </div>
+  <div class="source-ref">Source: <code>.agent_control/DECISION_LOG.md</code></div>
+  <pre># DECISION_LOG
+
+```yaml
+decision_log:
+  entries:
+    - decision_id: DEC-001
+      timestamp: &quot;2026-05-19T00:00:00+08:00&quot;
+      status: active
+      decision_type: migration
+      decision: &quot;Switch from PD-specific v2.0 control plane to general Engineering Agent Control Kernel v2.1.&quot;
+      reason_short: &quot;The workflow should be reusable across complex engineering projects and controlled by validators.&quot;
+      decided_by: controller
+      evidence_refs:
+        - E-001
+      rejected_options:
+        - option: &quot;Keep the legacy runtime root as the main runtime root&quot;
+          reason: &quot;The chosen migration mode is direct switch.&quot;
+      risk_level: R1
+      reversible: true
+      rollback_hint: &quot;Restore archived v2.0 files from archive/v2.0-pd if needed.&quot;
+      related_next_action: &quot;Validate the v2.1 kernel scaffold.&quot;
+      supersedes: null
+```</pre>
+</section>
+
+
+<section class="panel" id="exploration-map" data-title="Exploration Map">
+  <div class="panel-head">
+    <div>
+      <h2>Exploration Map</h2>
+      <p>候选路线、否定路线和 retained unknowns。</p>
+    </div>
+    <span class="badge">unknowns</span>
+  </div>
+  <div class="source-ref">Source: <code>.agent_control/EXPLORATION_MAP.md</code></div>
+  <pre># EXPLORATION_MAP
+
+```yaml
+exploration_map:
+  candidates:
+    - id: PATH-001
+      title: &quot;Direct v2.1 switch&quot;
+      status: selected
+      evidence_refs:
+        - E-001
+    - id: PATH-002
+      title: &quot;Compatibility bridge&quot;
+      status: rejected
+      reason: &quot;User selected direct switch.&quot;
+  unknowns:
+    - id: U-001
+      question: &quot;Which real project will first adopt v2.1?&quot;
+      status: open
+      retained: true
+```</pre>
+</section>
+
+
+<section class="panel" id="angle-review" data-title="Angle Review Summary">
+  <div class="panel-head">
+    <div>
+      <h2>Angle Review Summary</h2>
+      <p>多角度审查结果。</p>
+    </div>
+    <span class="badge">PASS</span>
+  </div>
+  <div class="source-ref">Source: <code>.agent_control/ANGLE_REVIEW.md</code></div>
+  <pre># ANGLE_REVIEW
+
+```yaml
+angle_review:
+  status: PASS
+  target: &quot;v2.1 bootstrap scaffold&quot;
+  one_line_conclusion: &quot;The scaffold is suitable for validator-backed bootstrap, with adoption project still unknown.&quot;
+  angles:
+    - angle: goal
+      verdict: pass
+      finding: &quot;The scaffold matches the direct v2.1 switch goal.&quot;
+      evidence_ref: E-001
+    - angle: evidence
+      verdict: pass
+      finding: &quot;Kernel truth root and validator entrypoint are referenced.&quot;
+      evidence_ref: E-001
+    - angle: risk
+      verdict: pass
+      finding: &quot;No protected external action is requested.&quot;
+      evidence_ref: E-001
+    - angle: validation
+      verdict: pass
+      finding: &quot;Validation is delegated to validators/validate_all.py.&quot;
+      evidence_ref: E-001
+    - angle: context
+      verdict: pass
+      finding: &quot;CONTEXT_INDEX holds the active digest.&quot;
+      evidence_ref: E-001
+  strongest_blocker: &quot;No current blocker for scaffold validation.&quot;
+  weakest_evidence: &quot;Real downstream project adoption has not yet been validated.&quot;
+  critical_minority: &quot;Direct switching can break projects still expecting the legacy runtime root.&quot;
+  decision_candidates:
+    - &quot;Keep v2.0 archived for rollback.&quot;
+  next_suggested_action: &quot;Run validators and render the dashboard.&quot;
+  requires_gate: true
+  required_gate: review_gate
+```</pre>
+</section>
+
+
+<section class="panel" id="critical-minority" data-title="Critical Minority">
+  <div class="panel-head">
+    <div>
+      <h2>Critical Minority</h2>
+      <p>少数但关键的反对意见必须保留。</p>
+    </div>
+    <span class="badge">minority</span>
+  </div>
+  <div class="source-ref">Source: <code>.agent_control/ANGLE_REVIEW.md</code></div>
+  <pre>Direct switching can break projects still expecting the legacy runtime root.</pre>
+</section>
+
+
+<section class="panel" id="weakest-evidence" data-title="Weakest Evidence">
+  <div class="panel-head">
+    <div>
+      <h2>Weakest Evidence</h2>
+      <p>当前最弱证据，避免过早 PASS。</p>
+    </div>
+    <span class="badge">evidence</span>
+  </div>
+  <div class="source-ref">Source: <code>.agent_control/ANGLE_REVIEW.md</code></div>
+  <pre>Real downstream project adoption has not yet been validated.</pre>
+</section>
+
+
+<section class="panel" id="human-review" data-title="Human Review Queue">
+  <div class="panel-head">
+    <div>
+      <h2>Human Review Queue</h2>
+      <p>必须人审的问题和数量。</p>
+    </div>
+    <span class="badge">HITL</span>
+  </div>
+  <div class="source-ref">Source: <code>.agent_control/HUMAN_REVIEW_QUEUE.md</code></div>
+  <pre># HUMAN_REVIEW_QUEUE
+
+```yaml
+human_review_queue:
+  open_items: []
+  must_review_count: 0
+  next_single_action: &quot;No human approval is required for the bootstrap scaffold.&quot;
+```</pre>
+</section>
+
+
+<section class="panel" id="validator-status" data-title="Validator Status">
+  <div class="panel-head">
+    <div>
+      <h2>Validator Status</h2>
+      <p>所有 validator 的当前摘要。</p>
+    </div>
+    <span class="badge">pass</span>
+  </div>
+  <div class="source-ref">Source: <code>.agent_control/VALIDATION_SUMMARY.md</code></div>
+  <pre># VALIDATION_SUMMARY
+
+```yaml
+validation_summary:
+  run_id: complete-v2.1-2026-05-29
+  status: pass
+  validators:
+    - name: validate_all.py
+      status: pass
+      findings: []
+    - name: validate_manifest.py
+      status: pass
+      findings: []
+    - name: validate_generated_adapters.py
+      status: pass
+      findings: []
+    - name: link_skill_adapter.py dry-run
+      status: pass
+      findings:
+        - &quot;generated adapter card preview without writing files&quot;
+    - name: generated skills_manifest
+      status: pass
+      findings:
+        - &quot;link-skill-adapter appears in generated/codex/skills_manifest.yaml&quot;
+        - &quot;link-skill-adapter appears in generated/opencode/skills_manifest.yaml&quot;
+        - &quot;pack-restore-bundle appears in generated/codex/skills_manifest.yaml&quot;
+        - &quot;pack-restore-bundle appears in generated/opencode/skills_manifest.yaml&quot;
+    - name: pack-restore-bundle smoke test
+      status: pass
+      findings:
+        - &quot;packed 168 files into agent_kernel_text_bundle.json&quot;
+        - &quot;bundle has archive_files=0&quot;
+        - &quot;restore smoke test restored 168 files&quot;
+    - name: scripts/validate_all.ps1
+      status: pass
+      findings: []
+    - name: self_test_negative.py
+      status: pass
+      findings:
+        - &quot;missing evidence id failed as expected&quot;
+        - &quot;skill suggestion in context failed as expected&quot;
+        - &quot;PASS without strong evidence failed as expected&quot;
+        - &quot;parallel multi writer failed as expected&quot;
+        - &quot;write-capable MCP without approval failed as expected&quot;
+        - &quot;missing dashboard panel failed as expected&quot;
+        - &quot;stale dashboard failed as expected&quot;
+        - &quot;generated adapter drift failed as expected&quot;
+    - name: orchestrator route-artifacts
+      status: pass
+      findings: []
+    - name: orchestrator render-dashboard
+      status: pass
+      findings: []
+    - name: orchestrator supervised validate
+      status: pass
+      findings: []
+    - name: validate_all.csh
+      status: skipped
+      findings:
+        - &quot;csh is not installed in this Windows environment&quot;
+  blocking_findings: []
+  warnings:
+    - &quot;csh wrapper exists but was not executed locally because csh is unavailable.&quot;
+  next_single_action: &quot;Use pack-restore-bundle for portable JSON packaging and include both pack and restore commands after each bundle is created.&quot;
+```</pre>
+</section>
+
+
+<section class="panel" id="skill-runs" data-title="Skill Runs">
+  <div class="panel-head">
+    <div>
+      <h2>Skill Runs</h2>
+      <p>Skill 运行记录，只显示建议，不当作正式决策。</p>
+    </div>
+    <span class="badge">skill</span>
+  </div>
+  <div class="source-ref">Source: <code>.agent_control/SKILL_RUN_LOG.md</code></div>
+  <pre># SKILL_RUN_LOG
+
+```yaml
+skill_runs:
+  - run_id: SR-001
+    skill_name: load-state
+    status: completed
+    next_suggested_action: &quot;Validate current runtime artifacts.&quot;
+    accepted_by_controller: false
+```</pre>
+</section>
+
+
+<section class="panel" id="skill-adapters" data-title="Open-source Skill Trust Tier">
+  <div class="panel-head">
+    <div>
+      <h2>Open-source Skill Trust Tier</h2>
+      <p>外部 skill 替代关系、trust tier 和 gate。</p>
+    </div>
+    <span class="badge">adapter</span>
+  </div>
+  <div class="source-ref">Source: <code>.agent_control/SKILL_ADAPTERS.md</code></div>
+  <pre># SKILL_ADAPTERS
+
+```yaml
+skill_adapters:
+  - internal_skill_name: diagnose-failure
+    external_skill_ref: &quot;mattpocock/skills:diagnose&quot;
+    source: matt-pocock
+    replacement_level: adopt_with_adapter
+    trust_tier: vendored-reviewed
+    allowed_use:
+      - test failure
+      - build failure
+      - command failure
+    forbidden_use:
+      - direct patch without approval
+      - protected boundary action
+      - declaring root cause without evidence
+    output_mapping:
+      first_bad_evidence: &quot;skill_result.key_delta[]&quot;
+      hypotheses: &quot;skill_result.new_unknowns[]&quot;
+      next_probe: &quot;skill_result.next_suggested_action&quot;
+    required_gates:
+      - evidence_gate
+    validators:
+      - validate_skill_adapter
+      - validate_evidence_refs
+
+  - internal_skill_name: write-handoff
+    external_skill_ref: &quot;mattpocock/skills:handoff&quot;
+    source: matt-pocock
+    replacement_level: adopt_with_adapter
+    trust_tier: vendored-reviewed
+    allowed_use:
+      - context handoff
+      - session pause
+    forbidden_use:
+      - copying full evidence
+      - writing DECISION_LOG directly
+    output_mapping:
+      handoff_summary: &quot;handoff_brief.current_goal&quot;
+      references: &quot;handoff_brief.artifact_refs[]&quot;
+    required_gates:
+      - handoff_gate
+    validators:
+      - validate_skill_adapter
+
+  - internal_skill_name: zoom-out
+    external_skill_ref: &quot;mattpocock/skills:zoom-out&quot;
+    source: matt-pocock
+    replacement_level: adopt_with_adapter
+    trust_tier: vendored-reviewed
+    allowed_use:
+      - module map
+      - system context
+    forbidden_use:
+      - global decision ownership
+      - protected boundary action
+    output_mapping:
+      system_map: &quot;skill_result.key_delta[]&quot;
+      risks: &quot;skill_result.new_unknowns[]&quot;
+    required_gates:
+      - review_gate
+    validators:
+      - validate_skill_adapter
+
+  - internal_skill_name: split-work
+    external_skill_ref: &quot;mattpocock/skills:to-issues&quot;
+    source: matt-pocock
+    replacement_level: partial_adapter
+    trust_tier: vendored-reviewed
+    allowed_use:
+      - vertical slice planning
+      - AFK/HITL classification
+    forbidden_use:
+      - creating external issues without approval
+      - changing next_single_action directly
+    output_mapping:
+      slices: &quot;skill_result.key_delta[]&quot;
+      next_step: &quot;skill_result.next_suggested_action&quot;
+    required_gates:
+      - review_gate
+    validators:
+      - validate_skill_adapter
+
+  - internal_skill_name: clarify-task
+    external_skill_ref: &quot;mattpocock/skills:grill-with-docs&quot;
+    source: matt-pocock
+    replacement_level: learn_with_adapter
+    trust_tier: vendored-reviewed
+    allowed_use:
+      - task clarification
+      - acceptance criteria
+    forbidden_use:
+      - scope expansion without controller
+    output_mapping:
+      questions: &quot;skill_result.new_unknowns[]&quot;
+      clarified_goal: &quot;skill_result.key_delta[]&quot;
+    required_gates:
+      - context_gate
+    validators:
+      - validate_skill_adapter
+
+  - internal_skill_name: fix-checks
+    external_skill_ref: &quot;openai/skills:gh-fix-ci&quot;
+    source: openai-curated
+    replacement_level: direct_for_github_actions
+    trust_tier: vendored-reviewed
+    allowed_use:
+      - GitHub Actions failure
+      - CI log triage
+    forbidden_use:
+      - pushing changes
+      - merging PRs
+      - bypassing evidence gate
+    output_mapping:
+      failed_check: &quot;skill_result.key_delta[]&quot;
+      proposed_fix: &quot;skill_result.next_suggested_action&quot;
+    required_gates:
+      - evidence_gate
+      - review_gate
+    validators:
+      - validate_skill_adapter
+
+  - internal_skill_name: review-change
+    external_skill_ref: &quot;openai/skills:gh-address-comments&quot;
+    source: openai-curated
+    replacement_level: partial_adapter
+    trust_tier: vendored-reviewed
+    allowed_use:
+      - PR review comments
+      - requested changes triage
+    forbidden_use:
+      - resolving comments without review
+      - pushing changes without controller approval
+    output_mapping:
+      findings: &quot;skill_result.key_delta[]&quot;
+      risks: &quot;skill_result.new_unknowns[]&quot;
+    required_gates:
+      - review_gate
+    validators:
+      - validate_skill_adapter
+
+  - internal_skill_name: review-risk
+    external_skill_ref: &quot;openai/skills:security-threat-model&quot;
+    source: openai-curated
+    replacement_level: direct_with_adapter
+    trust_tier: vendored-reviewed
+    allowed_use:
+      - protected boundary review
+      - security risk review
+      - MCP risk review
+    forbidden_use:
+      - approving risk acceptance
+      - changing access control
+    output_mapping:
+      threats: &quot;skill_result.key_delta[]&quot;
+      mitigations: &quot;skill_result.next_suggested_action&quot;
+    required_gates:
+      - risk_gate
+      - human_review
+    validators:
+      - validate_skill_adapter
+
+  - internal_skill_name: review-risk
+    external_skill_ref: &quot;openai/skills:security-best-practices&quot;
+    source: openai-curated
+    replacement_level: supporting_lens
+    trust_tier: vendored-reviewed
+    allowed_use:
+      - security checklist
+      - safe defaults
+    forbidden_use:
+      - declaring production safe without evidence
+    output_mapping:
+      best_practices: &quot;skill_result.key_delta[]&quot;
+    required_gates:
+      - risk_gate
+    validators:
+      - validate_skill_adapter
+
+  - internal_skill_name: review-risk
+    external_skill_ref: &quot;openai/skills:security-ownership-map&quot;
+    source: openai-curated
+    replacement_level: supporting_lens
+    trust_tier: vendored-reviewed
+    allowed_use:
+      - ownership mapping
+      - approval routing
+    forbidden_use:
+      - assigning owner without human confirmation
+    output_mapping:
+      ownership_map: &quot;skill_result.key_delta[]&quot;
+    required_gates:
+      - human_review
+    validators:
+      - validate_skill_adapter
+```</pre>
+</section>
+
+
+<section class="panel" id="worker-board" data-title="Worker Board">
+  <div class="panel-head">
+    <div>
+      <h2>Worker Board</h2>
+      <p>并行 worker 状态、只读策略和 brief。</p>
+    </div>
+    <span class="badge">read-only</span>
+  </div>
+  <div class="source-ref">Source: <code>.agent_control/PARALLEL_GROUP_CARD.md + WORKER_RESULT_BRIEF.md</code></div>
+  <pre># PARALLEL_GROUP_CARD
+
+```yaml
+parallel_group_card:
+  group_id: PG-001
+  objective: &quot;Validate read-only worker governance.&quot;
+  workers:
+    - task_id: WT-001
+      role: explore
+      artifact_root: .agent_control/workers/WT-001/
+    - task_id: WT-002
+      role: review
+      artifact_root: .agent_control/workers/WT-002/
+  write_policy:
+    default: read_only
+    single_writer_required: true
+    writer_task_id: &quot;&quot;
+  synthesis_required: true
+  controller_synthesis_ref: .agent_control/REVIEW_DECISION.md#review_decision
+```
+
+
+# WORKER_RESULT_BRIEF
+
+```yaml
+worker_result_brief:
+  task_id: WT-001
+  status: completed
+  key_findings:
+    - id: C-001
+      level: confirmed
+      claim: &quot;Parallel workers default to read-only and require controller synthesis.&quot;
+      evidence_ref: E-001
+  blocking_unknowns: []
+  side_effects:
+    commands_executed: []
+    files_written: []
+  recommendation:
+    next_step: &quot;Keep worker outputs brief in dashboard and store full outputs by reference.&quot;
+  full_result_ref: .agent_control/workers/WT-001/full_result.md
+```</pre>
+</section>
+
+
+<section class="panel" id="mcp-status" data-title="MCP Tool Status">
+  <div class="panel-head">
+    <div>
+      <h2>MCP Tool Status</h2>
+      <p>MCP registry、approval、audit 和 output trust。</p>
+    </div>
+    <span class="badge">MCP</span>
+  </div>
+  <div class="source-ref">Source: <code>.agent_control/MCP_REGISTRY.md + MCP_AUDIT_LOG.md</code></div>
+  <pre># MCP_REGISTRY
+
+```yaml
+mcp_registry:
+  unknown_mcp_default: disabled
+  servers:
+    - server_id: docs-local
+      type: local
+      status: approved
+      purpose: &quot;Read-only documentation lookup&quot;
+      owner: controller
+      auth:
+        method: none
+        secret_source: env_only
+      allowed_agents:
+        - controller
+      allowed_tools:
+        - search
+      denied_tools:
+        - write
+        - delete
+      side_effect_level: read_only
+      approval_required: false
+      audit_log: .agent_control/MCP_AUDIT_LOG.md
+    - server_id: external-writer-example
+      type: remote
+      status: disabled
+      purpose: &quot;Example write-capable MCP that stays disabled until approved&quot;
+      owner: controller
+      auth:
+        method: env_token
+        secret_source: env_only
+      allowed_agents: []
+      allowed_tools: []
+      denied_tools:
+        - &quot;*&quot;
+      side_effect_level: write_possible
+      approval_required: true
+      audit_log: .agent_control/MCP_AUDIT_LOG.md
+```
+
+
+# MCP_AUDIT_LOG
+
+```yaml
+mcp_audit_log:
+  entries:
+    - audit_id: MCP-AUDIT-001
+      server_id: docs-local
+      tool_id: search
+      actor: controller
+      status: recorded
+      side_effect_level: read_only
+      evidence_ref: E-001
+      output_trust: untrusted_until_recorded
+```</pre>
+</section>
+
+
+<section class="panel" id="orchestrator-run" data-title="Orchestrator Run">
+  <div class="panel-head">
+    <div>
+      <h2>Orchestrator Run</h2>
+      <p>Orchestrator run manifest/record，不批准 protected action。</p>
+    </div>
+    <span class="badge">O0-O4</span>
+  </div>
+  <div class="source-ref">Source: <code>.agent_control/ORCHESTRATOR_RUN_RECORD.md</code></div>
+  <pre># ORCHESTRATOR_RUN_RECORD
+
+```yaml
+orchestrator_run_record:
+  run_id: ORCH-20260519-110441
+  status: completed
+  mode: render-dashboard
+  started_at: &quot;2026-05-19T11:04:41&quot;
+  ended_at: &quot;2026-05-19T11:04:41&quot;
+  steps:
+    - step_id: STEP-001
+      action: &quot;read context index&quot;
+      actor: orchestrator
+      status: completed
+      input_refs:
+        - .agent_control/CONTEXT_INDEX.md
+      output_refs: []
+      side_effects: []
+    - step_id: STEP-002
+      action: &quot;run validators&quot;
+      actor: validator
+      status: pass
+      input_refs:
+        - validators/validate_all.py
+      output_refs:
+        - .agent_control/VALIDATION_SUMMARY.md
+      side_effects:
+        - &quot;local validator execution&quot;
+    - step_id: STEP-003
+      action: &quot;artifact router writes runtime summaries&quot;
+      actor: orchestrator
+      status: completed
+      input_refs:
+        - validators/validate_all.py
+      output_refs:
+        - .agent_control/TRACE_SUMMARY.md
+        - .agent_control/ORCHESTRATOR_RUN_RECORD.md
+      side_effects:
+        - &quot;runtime artifact update&quot;
+  validators:
+    - validator: validate_all.py
+      status: pass
+      ref: validators/validate_all.py
+  forbidden_actions_checked:
+    - &quot;approve protected action&quot;
+    - &quot;write product code without declared scope&quot;
+    - &quot;call unknown MCP&quot;
+    - &quot;HTML writeback to truth source&quot;
+  captured_stdout_ref: orchestrator/run_record.yaml#stdout-summary
+  next_single_action: &quot;Controller reviews this run record and chooses the next action.&quot;
+```</pre>
+</section>
+
+
+<section class="panel" id="review-decision" data-title="Review Decision">
+  <div class="panel-head">
+    <div>
+      <h2>Review Decision</h2>
+      <p>Review Gate 当前结论。</p>
+    </div>
+    <span class="badge">PASS</span>
+  </div>
+  <div class="source-ref">Source: <code>.agent_control/REVIEW_DECISION.md</code></div>
+  <pre># REVIEW_DECISION
+
+```yaml
+review_decision:
+  decision: PASS
+  reason_short: &quot;The initial kernel scaffold has strong evidence refs and no protected action request.&quot;
+  accepted_evidence:
+    - evidence_id: E-001
+      strength: strong
+      ref: .agent_control/EVIDENCE.md#E-001
+  blocking_unknowns:
+    - unknown_id: U-001
+      ref: .agent_control/EXPLORATION_MAP.md#U-001
+  rejected_claims: []
+  human_owner_required: false
+  next_single_action: &quot;Run validators and review dashboard freshness before project adoption.&quot;
+```</pre>
+</section>
+
+
+<section class="panel" id="progress" data-title="Progress">
+  <div class="panel-head">
+    <div>
+      <h2>Progress</h2>
+      <p>当前轮次进展和 decision_candidates。</p>
+    </div>
+    <span class="badge">progress</span>
+  </div>
+  <div class="source-ref">Source: <code>.agent_control/PROGRESS.md</code></div>
+  <pre># PROGRESS
+
+```yaml
+progress:
+  status: active
+  current_round: &quot;v2.1 completion round&quot;
+  round_summary: &quot;Expand the kernel from bootstrap scaffold to validator-backed protocol, dashboard, orchestrator, and adapter coverage.&quot;
+  changed_files: []
+  commands_run: []
+  evidence_refs:
+    - E-001
+  new_unknowns: []
+  resolved_unknowns: []
+  decision_candidates:
+    - decision_type: implementation_scope
+      decision: &quot;Keep a single HTML dashboard with multiple internal panels instead of separate output files.&quot;
+      reason_short: &quot;The user asked for all panels together in one HTML.&quot;
+      evidence_refs:
+        - E-001
+      needs_controller_acceptance: true
+  next_single_action_candidate: &quot;Render one integrated control_panel.html with worker, validation, MCP, orchestrator, skill adapter, decision, and exploration sections.&quot;
+  handoff_needed: false
+```</pre>
+</section>
+
+
+<section class="panel" id="handoff" data-title="Handoff">
+  <div class="panel-head">
+    <div>
+      <h2>Handoff</h2>
+      <p>短交接，只引用 artifact。</p>
+    </div>
+    <span class="badge">handoff</span>
+  </div>
+  <div class="source-ref">Source: <code>.agent_control/HANDOFF.md</code></div>
+  <pre># HANDOFF
+
+```yaml
+handoff_brief:
+  current_goal: &quot;Adopt Engineering Agent Control Kernel v2.1.&quot;
+  current_phase: INIT
+  next_single_action: &quot;Run validators, then select the next implementation slice.&quot;
+  artifact_refs:
+    - .agent_control/STATE.md#state
+    - .agent_control/REVIEW_DECISION.md#review_decision
+    - .agent_control/DECISION_LOG.md#decision_log
+  do_not_reopen:
+    - &quot;Do not use the legacy runtime root as the default runtime root.&quot;
+  do_not_touch:
+    - &quot;Protected boundaries without approval.&quot;
+```</pre>
+</section>
+</div>
+  </main>
+  <footer>Dashboard 只负责看得清，不负责当真相；任何写回都必须经过 Controller Review。</footer>
+  <script>
+    const search = document.getElementById('search');
+    const panels = Array.from(document.querySelectorAll('.panel'));
+    search.addEventListener('input', () => {
+      const q = search.value.trim().toLowerCase();
+      panels.forEach(panel => {
+        panel.hidden = q && !panel.textContent.toLowerCase().includes(q);
+      });
+    });
+  </script>
+</body>
+</html>

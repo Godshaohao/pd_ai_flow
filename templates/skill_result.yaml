@@ -1,0 +1,8 @@
+skill_result:
+  skill_name: ""
+  status: completed
+  risk_level: R0
+  key_delta: []
+  evidence_refs: []
+  next_suggested_action: ""
+  requires_gate: false

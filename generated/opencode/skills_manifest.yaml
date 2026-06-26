@@ -1,0 +1,41 @@
+# generated-by: adapters/generate_adapters.py
+platform: opencode
+skill_root: .agents/skills
+skills:
+    - check-evidence
+    - clarify-task
+    - diagnose-failure
+    - fix-checks
+    - link-skill-adapter
+    - load-state
+    - make-dashboard
+    - pack-restore-bundle
+    - rethink-plan
+    - review-architecture
+    - review-change
+    - review-from-angles
+    - review-mcp-tool
+    - review-risk
+    - review-skill
+    - save-progress
+    - split-work
+    - write-brief
+    - write-handoff
+    - zoom-out
+external_skill_adapters:
+    - .agents/adapters/matt-diagnose.yaml
+    - .agents/adapters/matt-handoff.yaml
+    - .agents/adapters/matt-to-issues.yaml
+    - .agents/adapters/matt-zoom-out.yaml
+    - .agents/adapters/openai-gh-address-comments.yaml
+    - .agents/adapters/openai-gh-fix-ci.yaml
+    - .agents/adapters/openai-security-best-practices.yaml
+    - .agents/adapters/openai-security-ownership-map.yaml
+    - .agents/adapters/openai-security-threat-model.yaml
+adapter_policy:
+  open_source_skill_must_not_be_used_naked: true
+  required_trust_tier:
+    - internal
+    - vendored-reviewed
+    - external-unreviewed
+    - blocked

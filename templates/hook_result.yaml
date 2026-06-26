@@ -1,0 +1,6 @@
+hook_result:
+  hook_id: risk_check
+  status: pass
+  reason_short: ""
+  triggered_rules: []
+  next_required_decision: ""

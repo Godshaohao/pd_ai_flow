@@ -1,0 +1,7 @@
+validation_summary:
+  run_id: ""
+  status: pass | warning | fail
+  validators: []
+  blocking_findings: []
+  warnings: []
+  next_single_action: ""

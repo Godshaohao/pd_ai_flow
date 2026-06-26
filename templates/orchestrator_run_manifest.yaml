@@ -1,0 +1,14 @@
+orchestrator_run_manifest:
+  run_id: ORCH-001
+  mode: dry_run | supervised | automated_guarded
+  controller: human
+  goal: ""
+  current_profile: orchestrated
+  allowed_actions: []
+  forbidden_actions: []
+  validators_required: []
+  skills_allowed: []
+  workers_allowed: []
+  mcp_tools_allowed: []
+  dashboard_outputs: []
+  approval_required_for: []

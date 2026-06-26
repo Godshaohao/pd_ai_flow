@@ -1,0 +1,7 @@
+worker_result_full:
+  task_id: WT-001
+  status: completed
+  full_findings: []
+  evidence_refs: []
+  limitations: []
+  full_result_owner: worker

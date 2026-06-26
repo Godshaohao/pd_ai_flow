@@ -1,0 +1,7 @@
+dashboard_manifest:
+  dashboard_id: control-panel
+  source_of_truth: []
+  render_output:
+    - dashboard/rendered/control_panel.html
+  forbidden:
+    - html_as_truth_source

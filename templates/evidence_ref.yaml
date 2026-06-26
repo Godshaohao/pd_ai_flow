@@ -1,0 +1,5 @@
+evidence_ref:
+  evidence_id: E-001
+  ref: .agent_control/EVIDENCE.md#E-001
+  claim: ""
+  strength: strong | medium | weak

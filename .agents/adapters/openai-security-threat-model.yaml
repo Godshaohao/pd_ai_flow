@@ -1,0 +1,18 @@
+skill_adapter:
+  internal_skill_name: review-risk
+  external_skill_ref: "openai/skills:security-threat-model"
+  source: openai-curated
+  replacement_level: direct_with_adapter
+  trust_tier: vendored-reviewed
+  allowed_use:
+    - protected boundary review
+    - security risk review
+    - MCP risk review
+  forbidden_use:
+    - approving risk acceptance
+    - changing access control
+  required_gates:
+    - risk_gate
+    - human_review
+  validators:
+    - validate_skill_adapter

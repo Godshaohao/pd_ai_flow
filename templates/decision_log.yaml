@@ -1,0 +1,10 @@
+decision_log:
+  entries:
+    - decision_id: DEC-001
+      status: active
+      decision_type: path_selection
+      decision: ""
+      reason_short: ""
+      decided_by: controller
+      evidence_refs: []
+      supersedes: null

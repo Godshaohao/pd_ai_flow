@@ -1,0 +1,1 @@
+{"permission":{"*":"ask","read":{"*":"allow","*.env":"deny","*.env.*":"deny"},"edit":{"*":"ask"},"bash":{"rm *":"deny","git push*":"deny","git clean*":"deny"}}}

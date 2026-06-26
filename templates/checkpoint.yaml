@@ -1,0 +1,6 @@
+checkpoint:
+  checkpoint_id: CP-001
+  status: active
+  current_goal: ""
+  safe_resume_from: []
+  next_single_action: ""

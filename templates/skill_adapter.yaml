@@ -1,0 +1,7 @@
+skill_adapter:
+  internal_skill_name: ""
+  external_skill_ref: ""
+  trust_tier: external-unreviewed
+  allowed_use: []
+  forbidden_use: []
+  required_gates: []

@@ -1,0 +1,12 @@
+# generated-by: adapters/generate_adapters.py
+# do-not-edit: generated from adapters/codex/config.template.toml
+sandbox_mode = "workspace-write"
+approval_policy = "on-request"
+
+[profiles.plan]
+sandbox_mode = "read-only"
+approval_policy = "on-request"
+
+[profiles.review]
+sandbox_mode = "read-only"
+approval_policy = "on-request"

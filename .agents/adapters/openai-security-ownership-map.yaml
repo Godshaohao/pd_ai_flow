@@ -1,0 +1,15 @@
+skill_adapter:
+  internal_skill_name: review-risk
+  external_skill_ref: "openai/skills:security-ownership-map"
+  source: openai-curated
+  replacement_level: supporting_lens
+  trust_tier: vendored-reviewed
+  allowed_use:
+    - ownership mapping
+    - approval routing
+  forbidden_use:
+    - assigning owner without human confirmation
+  required_gates:
+    - human_review
+  validators:
+    - validate_skill_adapter

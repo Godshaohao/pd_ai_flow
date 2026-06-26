@@ -1,0 +1,18 @@
+skill_adapter:
+  internal_skill_name: fix-checks
+  external_skill_ref: "openai/skills:gh-fix-ci"
+  source: openai-curated
+  replacement_level: direct_for_github_actions
+  trust_tier: vendored-reviewed
+  allowed_use:
+    - GitHub Actions failure
+    - CI log triage
+  forbidden_use:
+    - pushing changes
+    - merging PRs
+    - bypassing evidence gate
+  required_gates:
+    - evidence_gate
+    - review_gate
+  validators:
+    - validate_skill_adapter

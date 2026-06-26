@@ -1,0 +1,12 @@
+archive/
+dashboard/rendered/
+generated/
+*.zip
+*.tar
+*.gz
+agent_kernel_text_bundle.json
+.agent_control/raw/
+.agent_control/logs/
+.agent_control/reports/
+.agent_control/full_worker_outputs/
+__pycache__/

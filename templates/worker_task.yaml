@@ -1,0 +1,8 @@
+worker_task:
+  task_id: WT-001
+  worker_type: explore
+  objective: ""
+  scope:
+    read_paths: []
+    write_paths: []
+  risk_level: R0

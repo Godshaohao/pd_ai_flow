@@ -1,0 +1,16 @@
+skill_adapter:
+  internal_skill_name: zoom-out
+  external_skill_ref: "mattpocock/skills:zoom-out"
+  source: matt-pocock
+  replacement_level: adopt_with_adapter
+  trust_tier: vendored-reviewed
+  allowed_use:
+    - module map
+    - system context
+  forbidden_use:
+    - global decision ownership
+    - protected boundary action
+  required_gates:
+    - review_gate
+  validators:
+    - validate_skill_adapter

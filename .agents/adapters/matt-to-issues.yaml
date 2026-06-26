@@ -1,0 +1,16 @@
+skill_adapter:
+  internal_skill_name: split-work
+  external_skill_ref: "mattpocock/skills:to-issues"
+  source: matt-pocock
+  replacement_level: partial_adapter
+  trust_tier: vendored-reviewed
+  allowed_use:
+    - vertical slice planning
+    - AFK/HITL classification
+  forbidden_use:
+    - creating external issues without approval
+    - changing next_single_action directly
+  required_gates:
+    - review_gate
+  validators:
+    - validate_skill_adapter

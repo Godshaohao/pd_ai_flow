@@ -1,0 +1,15 @@
+state_snapshot:
+  status: ready | partial | blocked
+  current_goal: ""
+  current_phase: INIT
+  active_task: ""
+  risk_level: R0
+  next_single_action: ""
+  must_review: []
+  blocking_unknowns: []
+  forbidden_actions: []
+  active_decisions: []
+  recent_decisions: []
+  artifact_refs: []
+  recommended_skill: ""
+  needs_human: false

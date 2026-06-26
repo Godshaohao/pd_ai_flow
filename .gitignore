@@ -1,0 +1,24 @@
+# Local/transient bundles
+*_text_bundle.json
+agent_kernel_text_bundle.json
+ic_pd_text_bundle.json
+
+# Archive is not part of the v2.1 active kernel path
+archive/
+
+# Restore/test scratch directories
+_tmp_*/
+
+# Runtime-heavy or sensitive project data
+.agent_control/raw/
+.agent_control/logs/
+.agent_control/reports/
+.agent_control/full_worker_outputs/
+
+# Caches and binary archives
+__pycache__/
+*.pyc
+*.pyo
+*.zip
+*.tar
+*.gz

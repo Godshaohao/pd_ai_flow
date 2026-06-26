@@ -1,0 +1,16 @@
+skill_adapter:
+  internal_skill_name: write-handoff
+  external_skill_ref: "mattpocock/skills:handoff"
+  source: matt-pocock
+  replacement_level: adopt_with_adapter
+  trust_tier: vendored-reviewed
+  allowed_use:
+    - context handoff
+    - session pause
+  forbidden_use:
+    - copying full evidence
+    - writing DECISION_LOG directly
+  required_gates:
+    - handoff_gate
+  validators:
+    - validate_skill_adapter

@@ -1,0 +1,11 @@
+rethink_result:
+  status: continue | change_path | need_evidence | need_human | stop
+  current_goal: ""
+  current_plan: ""
+  weakest_assumption: ""
+  weakest_evidence: ""
+  possible_mistakes: []
+  alternative_paths: []
+  recommendation: ""
+  next_suggested_action: ""
+  requires_gate: true

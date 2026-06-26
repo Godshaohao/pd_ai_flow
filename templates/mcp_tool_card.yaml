@@ -1,0 +1,18 @@
+mcp_tool_card:
+  tool_id: ""
+  server_id: ""
+  purpose: ""
+  side_effect_level: read_only | write_possible | destructive
+  data_access:
+    reads: []
+    writes: []
+    external_network: false
+  approval_policy:
+    default: allow | ask | deny
+    protected_boundary: ask | deny
+  output_trust:
+    default: untrusted_until_recorded
+    requires_evidence_record: true
+  secrets_policy:
+    secrets_must_not_enter_prompt: true
+    env_only: true

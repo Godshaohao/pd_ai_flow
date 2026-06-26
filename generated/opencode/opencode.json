@@ -1,0 +1,51 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permission": {
+    "*": "ask",
+    "read": {
+      "*": "allow",
+      "*.env": "deny",
+      "*.env.*": "deny",
+      "*.env.example": "allow",
+      "archive/**": "ask",
+      "dashboard/rendered/**": "deny"
+    },
+    "edit": {
+      "*": "ask",
+      ".agent_control/**": "ask",
+      "dashboard/rendered/**": "ask",
+      "generated/**": "ask"
+    },
+    "bash": {
+      "*": "ask",
+      "pwd": "allow",
+      "ls *": "allow",
+      "git status*": "allow",
+      "git diff*": "allow",
+      "git log*": "allow",
+      "rg *": "allow",
+      "grep *": "allow",
+      "find *": "allow",
+      "cat *": "allow",
+      "python validators/validate_all.py": "allow",
+      "python dashboard/render_dashboard.py": "allow",
+      "rm *": "deny",
+      "git push*": "deny",
+      "git clean*": "deny"
+    },
+    "skill": {
+      "*": "allow",
+      "release-*": "ask",
+      "mcp-*": "ask",
+      "experimental-*": "ask"
+    },
+    "external_directory": {
+      "*": "ask"
+    },
+    "mcp": {
+      "unknown": "deny",
+      "write_possible": "ask",
+      "destructive": "deny"
+    }
+  }
+}

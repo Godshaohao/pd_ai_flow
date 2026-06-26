@@ -1,0 +1,8 @@
+orchestrator_run_record:
+  run_id: ORCH-001
+  status: completed | partial | blocked | failed
+  started_at: ""
+  ended_at: ""
+  steps: []
+  validators: []
+  next_single_action: ""

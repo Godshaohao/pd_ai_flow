@@ -1,0 +1,7 @@
+gate_result:
+  gate_id: risk_gate
+  decision: allow
+  reason_short: ""
+  accepted_evidence: []
+  blocking_unknowns: []
+  next_single_action: ""

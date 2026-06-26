@@ -1,0 +1,7 @@
+evidence_record:
+  evidence_id: E-001
+  claim: ""
+  evidence_level: confirmed
+  strength: strong
+  source_ref: ""
+  limitations: []

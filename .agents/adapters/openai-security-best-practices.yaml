@@ -1,0 +1,15 @@
+skill_adapter:
+  internal_skill_name: review-risk
+  external_skill_ref: "openai/skills:security-best-practices"
+  source: openai-curated
+  replacement_level: supporting_lens
+  trust_tier: vendored-reviewed
+  allowed_use:
+    - security checklist
+    - safe defaults
+  forbidden_use:
+    - declaring production safe without evidence
+  required_gates:
+    - risk_gate
+  validators:
+    - validate_skill_adapter

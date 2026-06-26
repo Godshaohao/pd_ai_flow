@@ -1,0 +1,9 @@
+work_contract:
+  contract_id: WC-001
+  owner: controller
+  inputs: []
+  outputs: []
+  allowed_actions: []
+  forbidden_actions: []
+  rollback_hint: ""
+  review_gate_required: false

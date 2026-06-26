@@ -1,0 +1,37 @@
+orchestrator_run_manifest:
+  run_id: ORCH-MANIFEST-001
+  mode: dry_run | route-artifacts | render-dashboard | supervised
+  controller: human
+  goal: "Coordinate validators, runtime artifacts, and dashboard rendering without approving protected actions."
+  current_profile: orchestrated
+  allowed_actions:
+    - read .agent_control/CONTEXT_INDEX.md
+    - run validators/validate_all.py
+    - write orchestrator/run_record.yaml
+    - write .agent_control/VALIDATION_SUMMARY.md
+    - write .agent_control/TRACE_SUMMARY.md
+    - write .agent_control/ORCHESTRATOR_RUN_RECORD.md
+    - render dashboard/rendered/control_panel.html
+  forbidden_actions:
+    - approve protected action
+    - write product code without declared scope
+    - call unknown MCP
+    - mutate access control
+    - hide blocking unknowns
+  validators_required:
+    - validators/validate_all.py
+    - validators/validate_orchestrator_run.py
+  skills_allowed:
+    - load-state
+    - save-progress
+    - make-dashboard
+  workers_allowed:
+    - read_only
+  mcp_tools_allowed:
+    - docs-local/search
+  dashboard_outputs:
+    - dashboard/rendered/control_panel.html
+  approval_required_for:
+    - protected boundary
+    - external write API
+    - destructive action

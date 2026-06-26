@@ -1,0 +1,6 @@
+worker_result_brief:
+  task_id: WT-001
+  status: completed
+  key_findings: []
+  blocking_unknowns: []
+  full_result_ref: ""
